@@ -29,6 +29,7 @@ fi
 echo "[INFO] 声: $VOICE / ビットレート: $BITRATE"
 
 mkdir -p "$OUT_DIR" "$DONE_DIR"
+python3 scripts/extract_audio_text.py
 TMP="$(mktemp -d)"; trap 'rm -rf "$TMP"' EXIT
 
 made=0; skipped=0; failed=0
